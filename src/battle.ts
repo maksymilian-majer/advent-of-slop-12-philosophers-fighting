@@ -15,12 +15,15 @@ export function fight(app: HTMLElement, left: number, room?: Room, link?: Return
   const start = room?.start ?? performance.now() + 3000
   const right = room?.rival?.fighter ?? (left + 1 + Math.floor(Math.random()*5)) % 6
   const combo = moves[left]!
-  const pace = 510 + Math.random()*640
   const cpuSteps: number[] = []
-  let stepAt = 260
-  for (const _ of combo) {
-    stepAt += pace * (.65 + Math.random()*.7)
-    cpuSteps.push(stepAt)
+  if (!room) {
+    // Favor faster rounds and vary the rhythm without shifting the finish.
+    const duration = 2000 + 1000 * Math.random() ** 2
+    for (let i = 1; i < combo.length; i++) {
+      const jitter = (Math.random() - .5) * .4
+      cpuSteps.push(duration * (i + jitter) / combo.length)
+    }
+    cpuSteps.push(duration)
   }
   let mine = 0, theirs = 0
   let myTime: number | null = null, theirTime: number | null = null
