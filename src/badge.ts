@@ -9,8 +9,9 @@ const css = `
     display: flex;
     max-width: 100vw;
     white-space: nowrap;
-    background: #0f3b2d;
-    font: 700 0.8125rem/1.2 system-ui, sans-serif;
+    background: #151228;
+    text-transform: none;
+    font: 600 12px/1.2 system-ui, sans-serif;
   }
   a,
   button {
@@ -60,7 +61,7 @@ const css = `
     right: 0;
     display: flex;
     flex-direction: column;
-    background: #0f3b2d;
+    background: #151228;
   }
   .menu[hidden] {
     display: none;

@@ -1,0 +1,13 @@
+@font-face {
+  font-family: Jersey;
+  src: url('./fonts/jersey-10.ttf');
+  font-display: swap;
+}
+body::before {
+  background: linear-gradient(#03021470, transparent 38%, #05021a20 60%, #070719b0),
+              url('./art/arena.webp') center / cover;
+}
+.scene {
+  background: linear-gradient(#06041dd1, transparent 39%),
+              url('./art/arena.webp') center / 100% 100%;
+}
