@@ -19,7 +19,7 @@ function note(pitch: number, length: number, volume: number, type: OscillatorTyp
 }
 
 function music() {
-  if (!ctx || !playing || document.hidden) return
+  if (ctx?.state !== 'running' || !playing || document.hidden) return
   next = Math.max(next, ctx.currentTime)
   while (next < ctx.currentTime + .12) {
     const t = next - ctx.currentTime
@@ -38,12 +38,28 @@ function music() {
 
 setInterval(music, 60)
 
-export function sound(enabled: boolean) {
-  playing = enabled
-  if (enabled && window.AudioContext) {
+function updatePlayback() {
+  const active = playing && !document.hidden
+  // On iOS, default Web Audio can follow the ringer switch. Release playback when silent.
+  const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession
+  const type = active ? 'playback' : 'auto'
+  if (session && session.type !== type) session.type = type
+  if (active) {
     ctx ??= new AudioContext()
-    if (ctx.state !== 'running') void ctx.resume()
+    // A foreground resume may be blocked until the next gesture.
+    void ctx.resume().catch(console.warn)
   } else if (ctx) void ctx.suspend()
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (playing) updatePlayback()
+})
+
+export function sound(enabled: boolean) {
+  if (!window.AudioContext) return
+  if (enabled === playing && (!enabled || ctx?.state === 'running')) return
+  playing = enabled
+  updatePlayback()
 }
 
 export function signal(...pitches: number[]) {

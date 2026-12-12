@@ -141,6 +141,10 @@ function leave() {
   menu()
 }
 
+document.addEventListener('touchend', e => {
+  if (!muted && (e.target as Element).closest('button:not(#sound)')) sound(true)
+})
+
 document.addEventListener('click', e => {
   const button = (e.target as Element).closest('button')
   if (!button) return
@@ -190,9 +194,9 @@ document.addEventListener('keydown', e => {
   if (dir < 0 && key !== 'Z' && key !== 'X') return
   e.preventDefault()
   if (e.repeat) return
+  sound(!muted)
   if (game) game.press(dir === -1 ? key : '↑→↓←'[dir]!)
   else if (dir >= 0) {
-    sound(!muted)
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
     pick((selected + [3,1,3,5][dir]!) % 6)
   }
