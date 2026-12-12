@@ -1,10 +1,12 @@
-# Filozofia stosowana / Applied Philosophy
+# MORAL KOMBAT
+
+**COGITO, ERGO K.O.**
 
 [Pojedynek filozofów](https://maksymilian-majer.github.io/advent-of-slop-12-philosophers-fighting/) na [12. dzień Advent of AI Slop](https://advent-of-slop.quesma.com/day/12/). Gra działa po polsku i angielsku.
 
 Wybierz jednego z sześciu filozofów myszą, dotykiem lub strzałkami. W trybie **Solo** walczysz z komputerem. W trybie **Dla dwóch** utwórz pokój, skopiuj link i wyślij go znajomemu. Po dołączeniu oboje wybierzcie postacie i potwierdźcie gotowość.
 
-Po odliczaniu wprowadź sześć znaków od lewej do prawej. Użyj strzałek, **Z** i **X** lub przycisków na ekranie. Pomyłka blokuje ruch na 0,35 s. Kto pierwszy ukończy kombinację, wygrywa. Po walce możecie zagrać rewanż.
+Po odliczaniu wprowadź sześć znaków od lewej do prawej. Użyj strzałek, **Z** i **X** lub przycisków na ekranie. Pomyłka blokuje ruch na 0,35 s. Kto pierwszy ukończy kombinację, wygrywa pojedynek. Na ekranie pojawia się wtedy okrzyk **FATALIZM!** lub **FATALISM!** w wersji angielskiej. Po walce możecie zagrać rewanż.
 
 ## Gra online
 

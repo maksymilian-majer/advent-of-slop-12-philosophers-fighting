@@ -88,12 +88,20 @@ header i { width: 23px; height: 15px; }
   padding: 30px 0 16px;
   font-size: var(--unit);
 }
-h1 {
-  font-size: 1em;
-  width: min(67em, 99vw);
-  filter: drop-shadow(0 .55em 0 #07071c);
+.brand { width: min(56em, 96vw); }
+.brand svg { display: block; width: 100%; filter: drop-shadow(0 .2em #07071c); }
+.brand p {
+  margin: .08em auto .1em;
+  padding: .03em 1.25em .11em;
+  width: max-content;
+  max-width: 100%;
+  color: #ffe083;
+  font-size: max(16px, 3em);
+  letter-spacing: .16em;
+  text-indent: .16em;
+  background: #160e23;
+  clip-path: polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);
 }
-h1 svg { display: block; width: 100%; }
 .banner {
   margin: .28em auto .52em;
   font-size: max(23px,3.8em);
@@ -212,7 +220,7 @@ h1 svg { display: block; width: 100%; }
 .primary::after { left: auto; right:.55em; scale: -1; }
 .primary:disabled { font-size: max(24px, 3.2em); min-width: min(13.6em,93vw); filter: grayscale(.85); }
 .lobby .status { font-size: max(23px, 3.3em); margin: .7em 0 .4em; text-shadow: 0 2px 3px #090718; }
-.lobby h1 { width: min(48em, 83vw); }
+.lobby .brand { width: min(48em, 83vw); }
 .lobby .back { margin-top: .65em; }
 .lobby input { width: min(92vw,450px); background:#fff; font-size: 20px; color: black; padding: 8px; text-transform: none; user-select:text; }
 dialog {
@@ -232,6 +240,7 @@ dialog .primary { font-size: 30px; width: 6em; }
   header { top: 38px; left: 12px; }
   header button { width: 38px; height: 34px; }
   .select { padding-top: 85px; --unit: min(1svh,1.4vw); }
+  .brand p { font-size: max(18px, 3.8em); }
   .banner { margin: .55em 0 .75em; font-size: max(20px,4.35em); }
   .modes { margin: 5em 0 3em; }
   .modes button { font-size: max(22px,4.55em); }
@@ -384,7 +393,8 @@ time { font-size: 1.4em; }
   }
   .select .roster { grid-area:1/2/6; width: min(61em,108svh); }
   .select .roster span { font-size: 3em; }
-  .select h1 { width: 55em; }
+  .select .brand { width: 55em; }
+  .brand p { font-size: 3.5em; }
   .banner { font-size: 3.8em; margin: .45em 0; }
   .modes { margin: 1.4em 0 2.2em; }
   .modes button, .back { font-size: 3.9em; }

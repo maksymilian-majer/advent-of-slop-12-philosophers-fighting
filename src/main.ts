@@ -25,10 +25,10 @@ function toolbar() {
 }
 
 function help() {
-  dialog.innerHTML = `<h2>${t('Jak grać?', 'How to play')}</h2>
+  dialog.innerHTML = `<h2>MORAL KOMBAT</h2>
     <p>${t('Wybierz filozofa. Jego idea stanie do walki z ideą rywala. Graj solo z komputerem albo stwórz pokój i wyślij znajomemu link.', 'Pick a philosopher. Their idea will face your rival’s in the arena. Play solo against the CPU or create a room and send a friend the link.')}</p>
     <p>${t('Po odliczaniu wciśnij kolejno sześć klawiszy od lewej. Użyj strzałek, Z i X lub przycisków na ekranie. Złoty znak to twój następny ruch.', 'After the countdown, enter six moves from left to right. Use the arrow keys, Z and X or the on-screen buttons. Gold marks your next move.')}</p>
-    <p>${t('Pomyłka blokuje ruch na 0,35 s. Kto pierwszy ukończy kombinację, wykonuje swój finisher i wygrywa.', 'A mistake locks your moves for 0.35 s. Complete your combo first to land your finisher and win.')}</p>
+    <p>${t('Pomyłka blokuje ruch na 0,35 s. Ukończ kombinację przed rywalem, a twój filozof wygra pojedynek. FATALIZM!', 'A mistake locks your moves for 0.35 s. Complete your combo first to win the duel. FATALISM!')}</p>
     <button id="close" class="primary">OK</button>`
   dialog.showModal()
 }
@@ -63,7 +63,7 @@ function menu() {
   toolbar()
   app.className = 'select' + (room ? ' lobby' : '')
   app.innerHTML = `
-    ${logo(pl)}
+    ${logo()}
     <h2 class="banner">${t('Wybierz filozofa', 'Choose your philosopher')}</h2>
     <div class="roster">${names().map((name,i) => `
       <button data-pick="${i}" title="${fullNames[i] || name} · ${finishers()[i]}" aria-pressed="${i === selected}" ${room?.me.ready ? 'disabled' : ''}>

@@ -4,7 +4,6 @@ export const t = (polish: string, english: string) => pl ? polish : english
 export function language(polish: boolean) {
   pl = polish
   document.documentElement.lang = t('pl', 'en')
-  document.title = t('Filozofia stosowana', 'Applied Philosophy')
 }
 
 export const moves = ['↓→↓→ZX', '←↓X↑→Z', '↓↓Z→↑X', '→←↓X←Z', '↑→↓←XZ', '←→Z↓↑X']

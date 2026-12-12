@@ -1,28 +1,20 @@
-// The two title treatments share a small hand-lettered pixel alphabet.
+// Hand-lettered pixel paths for the two rows of the marquee.
 const glyphs: Record<string, string> = {
-  A: 'M0 10V3h1V1h1V0h5v1h1v2h1v7H6V7H3v3z M3 2v3h3V2z',
-  D: 'M0 10V0h7v1h1v1h1v6H8v1H7v1z M3 2v6h3V2z',
-  E: 'M0 10V0h8v2H3v2h4v2H3v2h5v2z',
-  F: 'M0 10V0h8v2H3v2h4v2H3v4z',
-  H: 'M0 0h3v4h3V0h3v10H6V6H3v4H0z',
-  I: 'M0 0h3v10H0z',
-  J: 'M8 0v8H7v1H6v1H2V9H1V8H0V5h3v3h2V0z',
-  L: 'M0 0h3v8h5v2H0z',
-  N: 'M0 0h3v1h1v2h1v1h1V0h3v10H6V8H5V7H4V5H3v5H0z',
+  M: 'M0 10V0h3v1h1v1h1v2h1V2h1V1h1V0h3v10H8V5H7v2H6v1H5V7H4V5H3v5z',
   O: 'M0 2h1V1h1V0h5v1h1v1h1v6H8v1H7v1H2V9H1V8H0z M3 2v6h3V2z',
-  P: 'M0 0h7v1h1v1h1v3H8v1H7v1H3v3H0z M3 2v3h3V2z',
-  S: 'M0 2h1V1h1V0h7v2H3v2h5v1h1v3H8v1H7v1H0V8h6V6H1V5H0z',
+  R: 'M0 10V0h7v1h1v1h1v3H8v1H7v1h1v1h1v2H6V9H5V7H4V6H3v4z M3 2v2h3V2z',
+  A: 'M0 10V3h1V1h1V0h5v1h1v2h1v7H6V7H3v3z M3 2v3h3V2z',
+  L: 'M0 0h3v8h5v2H0z',
+  K: 'M0 0h3v4h1V3h1V1h1V0h3v2H8v1H7v1H6v2h1v1h1v1h1v2H6V9H5V7H4V6H3v4H0z',
+  B: 'M0 0h7v1h1v1h1v2H8v2h1v2H8v1H7v1H0z M3 2v2h3V2z M3 6v2h3V6z',
   T: 'M0 0h9v2H6v8H3V2H0z',
-  W: 'M0 0h3v7h1V3h3v4h1V0h3v8h-1v2H7V9H6V7H5v2H4v1H1V8H0z',
-  Y: 'M0 0h3v3h1v1h1V3h1V0h3v3H8v1H7v1H6v5H3V5H2V4H1V3H0z',
-  Z: 'M0 0h9v3H8v1H7v1H6v1H5v1H4v1h5v2H0V7h1V6h1V5h1V4h1V3h1V2H0z',
 }
 
 function line(word: string, top: boolean) {
   let x = 0
   const paths = [...word].map(c => {
     const path = `<path transform="translate(${x})" d="${glyphs[c]}"/>`
-    x += (c === 'I' ? 3 : c === 'W' ? 11 : 'EFJL'.includes(c) ? 8 : 9) + 1
+    x += c === 'M' ? 12 : 10
     return path
   }).join('')
   const id = top ? 'upper' : 'lower'
@@ -30,7 +22,7 @@ function line(word: string, top: boolean) {
     ? ['#fffce0','#ffed95','#ffca45','#ff971d','#ffd44a','#ffda5c']
     : ['#ffbd70','#ff683d','#ff3925','#df141c','#fc2824','#ff5632']
   const stops = colors.map((color,i) => `<stop offset="${[0,.13,.48,.48,.86,1][i]}" stop-color="${color}"/>`).join('')
-  return `<g transform="translate(${top ? '7 2' : '1 14.2'}) skewX(-10) scale(${(top ? 88 : 100)/(x-1)} 1)">
+  return `<g transform="translate(${top ? '7.5 2' : '1 14'}) skewX(-10) scale(${(top ? 69 : 81)/(x-1)} 1)">
     <defs>
       <linearGradient id="${id}-color" x2="0%" y2="100%">${stops}</linearGradient>
       <g id="${id}" fill-rule="evenodd">${paths}</g>
@@ -44,9 +36,15 @@ function line(word: string, top: boolean) {
   </g>`
 }
 
-export function logo(pl: boolean) {
-  const title = pl ? ['Filozofia','stosowana'] : ['Applied','Philosophy']
-  return `<h1 aria-label="${title.join(' ')}"><svg viewBox="-4 0 108 28" aria-hidden="true">${title.map((word,i) => line(word.toUpperCase(), !i)).join('')}</svg></h1>`
+export function logo() {
+  return `<div class="brand">
+    <h1 aria-label="MORAL KOMBAT">
+      <svg viewBox="-4 0 89 27" aria-hidden="true">
+        ${line('MORAL', true)}${line('KOMBAT', false)}
+      </svg>
+    </h1>
+    <p>COGITO, ERGO K.O.</p>
+  </div>`
 }
 
 const icons = {

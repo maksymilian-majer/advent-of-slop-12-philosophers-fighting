@@ -81,7 +81,7 @@ export function fight(app: HTMLElement, left: number, room?: Room, link?: Return
     if (winner) {
       const id = win ? left : right
       const move = winner === 'draw' ? '' : `${names()[id]} · ${finishers()[id]}`
-      if (!done) panel.textContent = winner !== 'draw' && strikes ? t('Teza obalona!', 'Thesis refuted!') : move
+      if (!done) panel.textContent = winner !== 'draw' && strikes ? t('FATALIZM!', 'FATALISM!') : move
       if (strikes < 2) {
         shout.textContent = ''
         return
